@@ -81,7 +81,7 @@
       });
     }
     drawFilament(src) {
-      const g = this.g, H = this.o.filamentHeight * this.o.scale, t = this.t;
+      const g = this.g, H = this.o.filamentHeight * this.o.scale, t = this.t + (this.k || 0) * 3.7;
       const strands = 3, seg = 60;
       for (let k = 0; k < strands; k++) {
         const pts = [];
@@ -122,9 +122,10 @@
       g.clearRect(0, 0, this.w, this.h);
       g.lineCap = 'round';
 
-      if (!this.o.ambient && src) {
+      const srcs = src ? (Array.isArray(src) ? src : [src]) : [];
+      if (!this.o.ambient && srcs.length) {
         this.acc += this.o.rate;
-        while (this.acc >= 1) { this.spawn(src); this.acc -= 1; }
+        while (this.acc >= 1) { this.spawn(srcs[(Math.random() * srcs.length) | 0]); this.acc -= 1; }
       } else if (this.o.ambient) {
         while (this.p.length < this.o.count) this.spawnAmbient(false);
       }
@@ -150,7 +151,7 @@
         g.restore();
       }
       g.globalAlpha = 1;
-      if (this.o.filament && src) this.drawFilament(src);
+      if (this.o.filament) srcs.forEach((p, i) => { this.k = i; this.drawFilament(p); });
     }
   }
 

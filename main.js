@@ -1,7 +1,8 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const I = window.SAHi18n;
+  const brl = (v) => I.fmt(v);
 
   /* ---------------- catálogo (exemplo) ---------------- */
   const COLORS = { Calma: '#8677b9', Afeto: '#c25a6d', 'Proteção': '#a2324a', Foco: '#73803f', Limpeza: '#c2a77d' };
@@ -28,12 +29,12 @@
         <img src="${p.img}" alt="Incenso artesanal ${p.name}" loading="lazy">
         ${p.badge ? `<span class="product__badge">${p.badge}</span>` : ''}
         <button class="product__add" data-add="${p.id}" aria-label="Adicionar ${p.name} à sacola">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar à sacola</span>
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="addbag">Adicionar à sacola</span>
         </button>
       </div>
       <div class="product__info">
         <div><h3>${p.name}</h3><span class="product__intent"><i style="background:${COLORS[p.intent]}"></i>${p.intent}</span></div>
-        <span class="price">${brl(p.price)}</span>
+        <span class="price" data-price="${p.price}">${brl(p.price)}</span>
       </div>
     </article>`).join('');
 
@@ -80,7 +81,7 @@
   }
   document.addEventListener('click', (e) => {
     const add = e.target.closest('[data-add]');
-    if (add) { const id = add.dataset.add; cart[id] = (cart[id] || 0) + 1; save(); renderCart(true); toast(`${ALL[id].name} foi pra sacola`); return; }
+    if (add) { const id = add.dataset.add; cart[id] = (cart[id] || 0) + 1; save(); renderCart(true); toast(`${ALL[id].name} ${I.t('added')}`); return; }
     const inc = e.target.closest('[data-inc]');
     if (inc) { cart[inc.dataset.inc]++; save(); renderCart(); return; }
     const dec = e.target.closest('[data-dec]');
@@ -91,7 +92,9 @@
     if (t) { e.preventDefault(); toast(t.dataset.toast); }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openCart(false); });
-  renderCart();
+  I.mount();
+  I.onChange(() => { renderCart(); const c = $('[data-cart-cur]'); if (c) c.textContent = I.cur; });
+  I.apply();
 
   /* ---------------- toast ---------------- */
   let tt;
@@ -105,7 +108,12 @@
 
   /* ---------------- header / menu ---------------- */
   const header = $('.header');
-  const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 40);
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('is-float', y > 40);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    header.style.setProperty('--p', (max > 0 ? Math.min(100, (y / max) * 100) : 0).toFixed(2) + '%');
+  };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const mt = $('[data-menu-toggle]');
   mt.addEventListener('click', () => { const o = header.classList.toggle('menu-open'); mt.setAttribute('aria-expanded', o); });
@@ -161,6 +169,15 @@
   const club = new Smoke($('#clubSmoke'), { rgb: '232,220,196', ambient: true, count: 9, puffAlpha: 0.18, filament: false });
   const haze = new Smoke($('#haze'), { rgb: '120,140,126', ambient: true, count: 8, puffAlpha: 0.09, filament: false });
 
+  // fumaça nos fundos claros: fios saindo da borda inferior de algumas seções
+  const secs = $$('.sec-smoke').map((c) => {
+    const xs = (c.dataset.smoke || '0.9').split(',').map(Number);
+    const sm = new Smoke(c, { rgb: '96,118,104', rate: 0.14 * xs.length, life: 540, rise: 0.42, filamentAlpha: 0.3, puffAlpha: 0.6, spread: 1.6, filamentHeight: 300 });
+    return { sm, src: () => xs.map((x) => ({ x: sm.w * x, y: sm.h + 10 })) };
+  });
+  const foot = new Smoke($('#footSmoke'), { rgb: '232,220,196', rate: 0.3, life: 520, rise: 0.5, filamentAlpha: 0.22, puffAlpha: 0.3, spread: 1.8, filamentHeight: 320 });
+  const footSrc = () => [{ x: foot.w * 0.12, y: foot.h + 10 }, { x: foot.w * 0.9, y: foot.h * 0.82 }];
+
   let last = 0;
   function loop(t) {
     requestAnimationFrame(loop);
@@ -170,6 +187,8 @@
     if (hero.visible) hero.step(heroSrc());
     if (photo.visible) photo.step(photoSrc());
     club.step();
+    secs.forEach((o) => { if (o.sm.visible) o.sm.step(o.src()); });
+    if (foot.visible) foot.step(footSrc());
     haze.step();
   }
   requestAnimationFrame(loop);
