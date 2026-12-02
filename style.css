@@ -65,7 +65,7 @@ main,footer,.header,.announce{position:relative;z-index:1}
   width:min(1240px,100% - 48px);margin:0 auto;border-radius:0;
   transition:width .7s var(--ease),height .6s var(--ease),margin .6s var(--ease),padding .6s var(--ease),border-radius .7s var(--ease),background .5s,box-shadow .6s,color .4s,transform .6s var(--ease)}
 .header.is-float .header__inner{
-  width:min(1120px,100% - 32px);height:62px;margin-top:18px;padding:0 10px 0 26px;border-radius:999px;color:var(--ink);
+  width:min(1120px,100% - 32px);height:62px;transform:translateY(16px);padding:0 10px 0 26px;border-radius:999px;color:var(--ink);
   background:rgba(247,246,242,.78);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);
   box-shadow:0 0 0 1px rgba(18,50,39,.07),0 18px 40px -18px rgba(12,36,27,.35)}
 .header.is-hidden .header__inner{transform:translateY(-120%)}
@@ -142,7 +142,7 @@ main,footer,.header,.announce{position:relative;z-index:1}
   .header,.header__inner{height:66px}
   .header__right{padding-left:0}
   .header.is-float .header__right{padding-left:0}
-  .header.is-float .header__inner{height:56px;padding:0 6px 0 6px;width:calc(100% - 20px);margin-top:14px}
+  .header.is-float .header__inner{height:56px;padding:0 6px 0 6px;width:calc(100% - 20px);transform:translateY(12px)}
   .brand,.header.is-float .brand{height:36px;width:80px}
   .locale__code{display:none}
   .locale__btn{padding:0 8px}
