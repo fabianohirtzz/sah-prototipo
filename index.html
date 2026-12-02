@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAH · Incensaria Artesanal · Trancoso</title>
+<meta name="description" content="Incensos artesanais naturais, feitos à mão em Trancoso com palo santo, flores secas e resinas. Loja, kits e Clube Ritual por assinatura.">
+<meta name="theme-color" content="#123227">
+<link rel="icon" href="logo-mark-green.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,50..100;1,9..144,300..600,50..100&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="haze" aria-hidden="true"></canvas>
+
+<!-- Barra de anúncio -->
+<div class="announce">
+  <div class="announce__track">
+    <span>Frete grátis no Clube Ritual para todo o Brasil</span><i>✦</i>
+    <span>Feito à mão em Trancoso, Bahia</span><i>✦</i>
+    <span>100% natural · palo santo, flores secas e resinas</span><i>✦</i>
+    <span>Frete grátis acima de R$ 150</span><i>✦</i>
+    <span>Frete grátis no Clube Ritual para todo o Brasil</span><i>✦</i>
+    <span>Feito à mão em Trancoso, Bahia</span><i>✦</i>
+    <span>100% natural · palo santo, flores secas e resinas</span><i>✦</i>
+    <span>Frete grátis acima de R$ 150</span><i>✦</i>
+  </div>
+</div>
+
+<!-- Cabeçalho -->
+<header class="header" id="top">
+  <div class="header__inner wrap">
+    <button class="icon-btn menu-toggle" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle>
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+    <nav class="nav nav--left" aria-label="Principal">
+      <a href="#loja">Incensos</a>
+      <a href="#kits">Kits</a>
+      <a href="#clube">Clube Ritual</a>
+    </nav>
+    <a class="brand" href="#top" aria-label="SAH Incensaria Artesanal, início">
+      <img src="logo-mark-green.png" alt="SAH" class="brand__logo brand__logo--green" width="386" height="176">
+      <img src="logo-mark-cream.png" alt="" class="brand__logo brand__logo--cream" width="386" height="176">
+    </a>
+    <div class="header__right">
+    <nav class="nav nav--right" aria-label="Secundária">
+      <a href="#historia">Nossa história</a>
+      <a href="#rituais">Rituais</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+      <button class="icon-btn hide-sm" aria-label="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.3-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button>
+      <button class="icon-btn bag-btn" aria-label="Abrir sacola" data-cart-open>
+        <svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="bag-count" data-cart-count>0</span>
+      </button>
+    </div>
+    </div>
+  </div>
+  <div class="mobile-nav" data-mobile-nav>
+    <a href="#loja">Incensos</a><a href="#kits">Kits</a><a href="#clube">Clube Ritual</a><a href="#historia">Nossa história</a><a href="#rituais">Rituais</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <canvas class="hero__smoke" id="heroSmoke" aria-hidden="true"></canvas>
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="hero__inner wrap">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light reveal">Incensaria artesanal · Trancoso, Bahia</p>
+      <h1 class="hero__title reveal">O cheiro de Trancoso, <em>em qualquer casa</em> do Brasil.</h1>
+      <p class="hero__lead reveal">Palo santo, flores secas e resinas, amarrados à mão e maturados com tempo. Sem nada sintético, do jeito que a natureza entrega.</p>
+      <div class="hero__ctas reveal">
+        <a href="#loja" class="btn btn--cream">Comprar incensos</a>
+        <a href="#clube" class="btn btn--ghost-light">Conhecer o Clube Ritual</a>
+      </div>
+      <ul class="hero__trust reveal">
+        <li><svg viewBox="0 0 24 24"><path d="M12 3c4 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2-7 6-10z"/><path d="M12 21v-8"/></svg>100% natural</li>
+        <li><svg viewBox="0 0 24 24"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v6c0 4-2 8-6 8-3 0-5-2-6-5l-1.2-3.4a1.4 1.4 0 0 1 2.5-1.2L7 13"/></svg>Feito à mão</li>
+        <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Enviamos pra todo o Brasil</li>
+      </ul>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <div class="hero__halo"></div>
+      <svg class="incense" id="incense" viewBox="0 0 420 720" role="img">
+        <defs>
+          <radialGradient id="emberGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#fff4c9"/>
+            <stop offset=".25" stop-color="#ffbf5c"/>
+            <stop offset=".6" stop-color="#e9692b" stop-opacity=".75"/>
+            <stop offset="1" stop-color="#e9692b" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="woodGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#b48a5a"/>
+            <stop offset=".35" stop-color="#e2c393"/>
+            <stop offset=".6" stop-color="#d8b582"/>
+            <stop offset="1" stop-color="#9c7448"/>
+          </linearGradient>
+          <linearGradient id="cylShade" x1="0" x2="1">
+            <stop offset="0" stop-color="#0b1a14" stop-opacity=".62"/>
+            <stop offset=".28" stop-color="#0b1a14" stop-opacity="0"/>
+            <stop offset=".45" stop-color="#fff3dc" stop-opacity=".12"/>
+            <stop offset=".7" stop-color="#0b1a14" stop-opacity=".05"/>
+            <stop offset="1" stop-color="#0b1a14" stop-opacity=".7"/>
+          </linearGradient>
+          <linearGradient id="charGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a2522"/>
+            <stop offset=".5" stop-color="#4a3f38"/>
+            <stop offset="1" stop-color="#3b2f28" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="bowlGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#7a5236"/>
+            <stop offset=".45" stop-color="#b98157"/>
+            <stop offset="1" stop-color="#5e3d28"/>
+          </linearGradient>
+          <radialGradient id="sandGrad" cx="50%" cy="40%" r="60%">
+            <stop offset="0" stop-color="#eadbb9"/>
+            <stop offset="1" stop-color="#c9b28a"/>
+          </radialGradient>
+          <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#000" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="bundleClip">
+            <path id="bundleShape" d="M177 472 C170 380 170 262 178 178 C182 158 194 148 210 148 C226 148 238 158 242 178 C250 262 250 380 243 472 Z"/>
+          </clipPath>
+          <filter id="blur6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="blur2"><feGaussianBlur stdDeviation="1.2"/></filter>
+          <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+          </filter>
+        </defs>
+
+        <!-- sombra -->
+        <ellipse cx="210" cy="676" rx="150" ry="20" fill="url(#shadowGrad)"/>
+
+        <!-- prato de cerâmica -->
+        <g class="bowl">
+          <path d="M70 610 C78 662 140 684 210 684 C280 684 342 662 350 610 Z" fill="url(#bowlGrad)"/>
+          <ellipse cx="210" cy="610" rx="140" ry="26" fill="#8d5f3f"/>
+          <ellipse cx="210" cy="611" rx="128" ry="21" fill="url(#sandGrad)"/>
+          <g id="sandSpecks"></g>
+          <!-- pétalas soltas no prato -->
+          <path d="M120 612 c8-6 18-4 20 2 c-6 6-16 6-20-2z" fill="#b2465c"/>
+          <path d="M292 606 c7-5 15-3 17 2 c-5 5-13 5-17-2z" fill="#8f3048"/>
+          <ellipse cx="268" cy="618" rx="5" ry="3" fill="#7a6aa8" transform="rotate(20 268 618)"/>
+          <ellipse cx="150" cy="602" rx="4" ry="2.4" fill="#6b5b97" transform="rotate(-30 150 602)"/>
+          <ellipse cx="240" cy="622" rx="3.5" ry="2" fill="#d6b14b"/>
+        </g>
+
+        <!-- incenso inclinado -->
+        <g transform="rotate(-6 210 608)"><g class="stick">
+          <!-- base de palo santo -->
+          <path d="M186 468 L234 468 C237 520 236 572 232 612 L188 612 C184 572 183 520 186 468 Z" fill="url(#woodGrad)"/>
+          <g stroke="#8a6440" stroke-width="1.1" fill="none" opacity=".55" filter="url(#rough)">
+            <path d="M195 470 C193 520 196 560 194 610"/>
+            <path d="M205 470 C207 515 203 565 206 610"/>
+            <path d="M218 470 C216 520 220 565 217 610"/>
+            <path d="M227 472 C229 520 226 570 228 610"/>
+            <path d="M200 528 c4 3 8 3 10 0" stroke-width="1.4"/>
+            <path d="M214 572 c3 3 7 3 9 0" stroke-width="1.4"/>
+          </g>
+          <path d="M186 468 L234 468 C237 520 236 572 232 612 L188 612 C184 572 183 520 186 468 Z" fill="url(#cylShade)" opacity=".55"/>
+
+          <!-- feixe florido -->
+          <g clip-path="url(#bundleClip)">
+            <rect x="166" y="140" width="90" height="340" fill="#2e241c"/>
+            <g id="bundleBits" filter="url(#rough)"></g>
+            <rect x="166" y="140" width="90" height="340" fill="url(#cylShade)"/>
+            <!-- ponta queimada -->
+            <rect x="166" y="140" width="90" height="40" fill="url(#charGrad)"/>
+          </g>
+          <!-- fio de algodão amarrando -->
+          <g stroke="#e9dcc0" stroke-width="1.1" fill="none" opacity=".5" stroke-linecap="round">
+            <path d="M174 262 Q210 246 246 248"/>
+            <path d="M173 366 Q210 350 247 352"/>
+            <path d="M175 452 Q210 438 245 440"/>
+          </g>
+
+          <!-- brasa -->
+          <g class="ember-wrap">
+            <ellipse cx="210" cy="157" rx="40" ry="30" fill="url(#emberGlow)" filter="url(#blur6)" class="ember-glow"/>
+            <path d="M190 166 C194 152 202 147 210 147 C218 147 226 152 230 166 C222 160 198 160 190 166 Z" fill="#ff8a3d" class="ember-core"/>
+            <path d="M196 162 C201 154 206 152 210 152 C215 152 220 155 224 162 C216 158 204 158 196 162 Z" fill="#ffd27a" class="ember-hot"/>
+            <circle id="ember" cx="210" cy="150" r="2" fill="#fff0c2"/>
+            <g class="ash" fill="#9c958c"><circle cx="198" cy="160" r="1.6"/><circle cx="221" cy="158" r="1.3"/><circle cx="211" cy="163" r="1.1"/></g>
+          </g>
+        </g></g>
+        <!-- areia cobrindo a base -->
+        <ellipse cx="204" cy="610" rx="34" ry="7.5" fill="url(#sandGrad)"/>
+        <ellipse cx="204" cy="607" rx="20" ry="3.5" fill="#f1e6cc" opacity=".7"/>
+
+        <!-- pétalas flutuando -->
+        <g class="float-petals">
+          <path class="fp fp1" d="M0 0 c8-6 18-4 20 2 c-6 6-16 6-20-2z" fill="#c25a6d"/>
+          <ellipse class="fp fp2" rx="5" ry="2.8" fill="#8a7bb8"/>
+          <path class="fp fp3" d="M0 0 c6-5 14-3 16 2 c-5 5-12 5-16-2z" fill="#d8b04e"/>
+        </g>
+      </svg>
+      <p class="hero__caption">Palo santo + lavanda · amarrado à mão</p>
+    </div>
+  </div>
+  <a href="#intencoes" class="hero__scroll" aria-label="Rolar para baixo"><span></span></a>
+</section>
+
+<!-- Faixa de valores -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon__track">
+    <span>Palo santo</span><b>✦</b><span>Lavanda</span><b>✦</b><span>Rosas</span><b>✦</b><span>Aroeira</span><b>✦</b><span>Camomila</span><b>✦</b><span>Alecrim</span><b>✦</b><span>Resinas</span><b>✦</b><span>Flores secas</span><b>✦</b>
+    <span>Palo santo</span><b>✦</b><span>Lavanda</span><b>✦</b><span>Rosas</span><b>✦</b><span>Aroeira</span><b>✦</b><span>Camomila</span><b>✦</b><span>Alecrim</span><b>✦</b><span>Resinas</span><b>✦</b><span>Flores secas</span><b>✦</b>
+  </div>
+</div>
+
+<!-- Intenções -->
+<section class="section intents" id="intencoes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Encontre seu ritual</p>
+      <h2>Cada aroma tem <em>uma intenção</em>.</h2>
+      <p>Escolha pelo que você quer sentir. A gente indica a combinação de plantas certa pra esse momento.</p>
+    </div>
+    <div class="intents__grid">
+      <button class="intent reveal" data-intent="Calma">
+        <span class="intent__icon"><svg viewBox="0 0 48 48"><path d="M31 9a15 15 0 1 0 8 22A12 12 0 0 1 31 9z"/><circle cx="36" cy="12" r="1.2"/><circle cx="40" cy="19" r=".9"/></svg></span>
+        <strong>Dormir melhor</strong><span>Lavanda · Camomila</span>
+      </button>
+      <button class="intent reveal" data-intent="Afeto">
+        <span class="intent__icon"><svg viewBox="0 0 48 48"><path d="M24 40C10 30 7 23 7 17.5A8.5 8.5 0 0 1 24 14a8.5 8.5 0 0 1 17 3.5C41 23 38 30 24 40z"/><path d="M24 22c-2-3-6-2-6 1 0 3 6 6 6 6s6-3 6-6c0-3-4-4-6-1z"/></svg></span>
+        <strong>Abrir o coração</strong><span>Rosas · Palo santo</span>
+      </button>
+      <button class="intent reveal" data-intent="Proteção">
+        <span class="intent__icon"><svg viewBox="0 0 48 48"><path d="M24 6l14 5v11c0 9-6 16-14 20-8-4-14-11-14-20V11z"/><path d="M24 15v18M18 22c2 2 4 3 6 3s4-1 6-3"/></svg></span>
+        <strong>Proteger a casa</strong><span>Aroeira · Palo santo</span>
+      </button>
+      <button class="intent reveal" data-intent="Foco">
+        <span class="intent__icon"><svg viewBox="0 0 48 48"><path d="M24 42V20"/><path d="M24 30c-6 0-10-4-10-10 6 0 10 4 10 10zM24 24c0-7 4-12 11-12 0 7-4 12-11 12z"/><path d="M16 42h16"/></svg></span>
+        <strong>Foco e clareza</strong><span>Alecrim · Resinas</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Loja -->
+<section class="section shop" id="loja">
+  <div class="wrap">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <p class="eyebrow">Os mais amados</p>
+        <h2>Incensos <em>naturais</em></h2>
+      </div>
+      <div class="chips" role="tablist" aria-label="Filtrar por intenção">
+        <button class="chip is-active" data-filter="Todos">Todos</button>
+        <button class="chip" data-filter="Calma">Calma</button>
+        <button class="chip" data-filter="Afeto">Afeto</button>
+        <button class="chip" data-filter="Proteção">Proteção</button>
+        <button class="chip" data-filter="Foco">Foco</button>
+        <button class="chip" data-filter="Limpeza">Limpeza</button>
+      </div>
+    </div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<!-- Kits -->
+<section class="section kits" id="kits">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Kits & presentes</p>
+      <h2>Pra presentear <em>alguém</em>, ou você mesmo.</h2>
+    </div>
+    <div class="kits__grid">
+      <article class="kit kit--big reveal">
+        <div class="kit__media"><img src="ig14.webp" alt="Mesa com flores secas, palo santo e incensos sendo preparados" loading="lazy"></div>
+        <div class="kit__body">
+          <span class="tag">Mais vendido</span>
+          <h3>Kit Ritual · 3 aromas</h3>
+          <p>Lavanda, rosas e aroeira numa caixa de papel kraft, com cartão explicando o ritual de cada um.</p>
+          <div class="kit__foot"><span class="price">R$ 110,00 <s>R$ 120,00</s></span><button class="btn btn--green btn--sm" data-add="kit-ritual">Adicionar</button></div>
+        </div>
+      </article>
+      <article class="kit reveal">
+        <div class="kit__media"><img src="ig08.jpg" alt="Incensos de palo santo cobertos de flores secas" loading="lazy" style="object-position:50% 80%"></div>
+        <div class="kit__body">
+          <h3>Caixa Presente Florida</h3>
+          <p>5 incensos de palo santo com flores + suporte de cerâmica.</p>
+          <div class="kit__foot"><span class="price">R$ 189,00</span><button class="btn btn--green btn--sm" data-add="kit-presente">Adicionar</button></div>
+        </div>
+      </article>
+      <article class="kit reveal">
+        <div class="kit__media"><img src="ig17.webp" alt="Potes com ervas, flores e resinas" loading="lazy"></div>
+        <div class="kit__body">
+          <h3>Kit Lua Cheia</h3>
+          <p>Edição sazonal com resinas e ervas de limpeza para o ciclo lunar.</p>
+          <div class="kit__foot"><span class="price">R$ 135,00</span><button class="btn btn--green btn--sm" data-add="kit-lua">Adicionar</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Clube Ritual -->
+<section class="club" id="clube">
+  <canvas class="club__smoke" id="clubSmoke" aria-hidden="true"></canvas>
+  <div class="wrap club__inner">
+    <div class="club__copy">
+      <p class="eyebrow eyebrow--light reveal">Clube Ritual · assinatura</p>
+      <h2 class="reveal">Trancoso chega na sua casa <em>todo mês</em>.</h2>
+      <p class="club__lead reveal">Uma caixa com 3 aromas escolhidos por você (ou pela gente), saída direto da nossa fábrica em Trancoso. Frete grátis pra todo o Brasil.</p>
+      <ol class="club__steps reveal">
+        <li><b>01</b><div><strong>Escolha seus aromas</strong><span>Até o dia 01 de cada mês, pelo app. Se não escolher, a SAH monta pra você.</span></div></li>
+        <li><b>02</b><div><strong>Receba em casa</strong><span>Sua caixa sai de Trancoso dia 05 e você acompanha a entrega.</span></div></li>
+        <li><b>03</b><div><strong>Faça parte da comunidade</strong><span>Encontros ao vivo, bastidores da fábrica e indicação premiada.</span></div></li>
+      </ol>
+      <div class="plan reveal">
+        <div class="plan__price"><small>a partir de</small><strong>R$ 99</strong><span>/mês</span></div>
+        <ul>
+          <li>3 incensos artesanais por mês</li>
+          <li>Frete grátis em todo o Brasil</li>
+          <li>Pule um mês ou cancele quando quiser</li>
+        </ul>
+        <a href="#" class="btn btn--cream" data-toast="Em breve: assinatura com cobrança mensal automática.">Quero ser fundador</a>
+        <p class="plan__note">Primeiros assinantes entram como <b>fundadores</b>, com condição especial pra sempre.</p>
+      </div>
+    </div>
+
+    <div class="club__phone reveal" aria-label="Prévia do app do clube">
+      <div class="phone">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="phone__status"><span>9:41</span><span>●●● ▮</span></div>
+          <p class="phone__hello">Olá, Marina</p>
+          <div class="phone__card">
+            <small>Sua caixa de dezembro</small>
+            <strong>Ritual da Lua Cheia</strong>
+            <span>3 incensos · sai de Trancoso dia 05</span>
+            <div class="phone__track"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            <div class="phone__tracklbl"><span>Separada</span><span>Enviada</span><span>Trânsito</span><span>Entregue</span></div>
+          </div>
+          <p class="phone__label">Monte sua próxima caixa <span data-pick-count>3 de 3</span></p>
+          <div class="phone__picks" data-picks>
+            <button class="pick is-on" data-pick>Lavanda<small>Calma</small></button>
+            <button class="pick is-on" data-pick>Rosas<small>Afeto</small></button>
+            <button class="pick is-on" data-pick>Aroeira<small>Proteção</small></button>
+            <button class="pick" data-pick>Camomila<small>Descanso</small></button>
+            <button class="pick" data-pick>Palo santo<small>Limpeza</small></button>
+            <button class="pick" data-pick>Alecrim<small>Foco</small></button>
+          </div>
+          <div class="phone__live"><span class="dot"></span><div><small>Ao vivo quinta, 19h</small><strong>Meditação de lua cheia direto de Trancoso</strong></div></div>
+          <nav class="phone__tabs"><span class="on">Início</span><span>Ritual</span><span>Comunidade</span><span>Loja</span></nav>
+        </div>
+      </div>
+      <p class="club__phonecap">Tela ilustrativa do app do assinante</p>
+    </div>
+  </div>
+</section>
+
+<!-- História / feito à mão -->
+<section class="section story" id="historia">
+  <div class="wrap story__inner">
+    <figure class="story__photo reveal">
+      <img src="ig03.jpg" alt="Artesã da SAH acendendo um incenso em meio a flores e ervas" loading="lazy">
+      <canvas id="photoSmoke" aria-hidden="true"></canvas>
+      <figcaption>Feito à mão, um por um, em Trancoso</figcaption>
+    </figure>
+    <div class="story__copy">
+      <p class="eyebrow reveal">Nossa história</p>
+      <h2 class="reveal">Nada nasce <em>pronto</em>.</h2>
+      <p class="reveal">Cada aroma precisa respirar, descansar e se transformar. A maturação é o coração de cada incenso que criamos: as flores secam ao sol da Bahia, o palo santo é cortado à mão e cada feixe é amarrado com fio de algodão.</p>
+      <p class="reveal">Quem visita Trancoso conhece a SAH e se apaixona. Agora o caminho de volta pra casa ficou simples: o mesmo incenso, saindo da mesma bancada, pra qualquer lugar do Brasil, e até da França.</p>
+      <div class="steps reveal">
+        <div class="step"><img src="ig15.webp" alt="" loading="lazy"><strong>Colheita</strong><span>Flores e ervas secas ao sol</span></div>
+        <div class="step"><img src="ig07.webp" alt="" loading="lazy"><strong>Amarração</strong><span>Feixe por feixe, à mão</span></div>
+        <div class="step"><img src="ig13.webp" alt="" loading="lazy"><strong>Maturação</strong><span>O tempo que o aroma pede</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Números -->
+<section class="stats">
+  <div class="wrap stats__grid">
+    <div class="stat reveal"><strong data-count="2500">0</strong><span>incensos feitos à mão por mês</span></div>
+    <div class="stat reveal"><strong>100%</strong><span>natural, sem nada sintético</span></div>
+    <div class="stat reveal"><strong>27</strong><span>estados com entrega</span></div>
+    <div class="stat reveal"><strong><em>França</em></strong><span>nossos incensos já cruzaram o oceano</span></div>
+  </div>
+</section>
+
+<!-- Rituais / journal -->
+<section class="section journal" id="rituais">
+  <div class="wrap">
+    <div class="section-head section-head--row reveal">
+      <div><p class="eyebrow">Rituais da semana</p><h2>Como usar <em>seu incenso</em></h2></div>
+      <a href="#" class="link-arrow">Ver todos os rituais</a>
+    </div>
+    <div class="journal__grid">
+      <article class="post reveal"><div class="post__media"><img src="ig12.webp" alt="" loading="lazy"></div><span class="post__tag">Dormir</span><h3>Ritual de 5 minutos pra desacelerar antes de dormir</h3></article>
+      <article class="post reveal"><div class="post__media"><img src="ig20.webp" alt="" loading="lazy"></div><span class="post__tag">Casa</span><h3>Como limpar a energia da casa com aroeira e palo santo</h3></article>
+      <article class="post reveal"><div class="post__media"><img src="ig06.jpg" alt="" loading="lazy"></div><span class="post__tag">Comunidade</span><h3>Yoga, brunch e incenso: como foi nosso encontro</h3></article>
+    </div>
+  </div>
+</section>
+
+<!-- Canais -->
+<section class="channels">
+  <div class="wrap channels__inner reveal">
+    <p>Encontre a SAH também em</p>
+    <ul><li>Mercado Livre</li><li>Amazon</li><li>TikTok Shop</li><li>WhatsApp</li></ul>
+  </div>
+</section>
+
+<!-- Instagram -->
+<section class="section insta">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">@incensos.trancosobr</p>
+      <h2>Direto da <em>nossa bancada</em></h2>
+    </div>
+  </div>
+  <div class="insta__grid">
+    <a href="https://www.instagram.com/incensos.trancosobr/" target="_blank" rel="noopener"><img src="ig11.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/incensos.trancosobr/" target="_blank" rel="noopener"><img src="ig09.jpg" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/incensos.trancosobr/" target="_blank" rel="noopener"><img src="ig16.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/incensos.trancosobr/" target="_blank" rel="noopener"><img src="ig17.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/incensos.trancosobr/" target="_blank" rel="noopener"><img src="ig07.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/incensos.trancosobr/" target="_blank" rel="noopener"><img src="ig13.webp" alt="" loading="lazy"></a>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="news">
+  <div class="wrap news__inner reveal">
+    <div>
+      <h2>Rituais da lua, <em>no seu e-mail</em>.</h2>
+      <p>Calendário lunar, lançamentos sazonais e 10% de desconto na primeira compra.</p>
+    </div>
+    <form class="news__form" data-news>
+      <label class="sr-only" for="newsEmail">Seu e-mail</label>
+      <input id="newsEmail" type="email" placeholder="seu@email.com" required>
+      <button class="btn btn--green" type="submit">Quero receber</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- Rodapé -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="logo-mark-cream.png" alt="SAH" width="386" height="176">
+        <p class="footer__tagline">Incensaria artesanal</p>
+        <p>Incensos naturais feitos à mão com plantas e resinas, para seus rituais e momentos.</p>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/incensos.trancosobr/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.5 2.5 2.5 4 5 4"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div><h4>Loja</h4><a href="#loja">Incensos</a><a href="#kits">Kits e presentes</a><a href="#clube">Clube Ritual</a><a href="#">Suportes</a></div>
+        <div><h4>SAH</h4><a href="#historia">Nossa história</a><a href="#rituais">Rituais</a><a href="#">Revenda e atacado</a><a href="#">Onde encontrar</a></div>
+        <div><h4>Ajuda</h4><a href="#">Frete e prazos</a><a href="#">Trocas e devoluções</a><a href="#">Minha assinatura</a><a href="#">Fale no WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>Trancoso · Porto Seguro · Bahia</p>
+      <p class="footer__pay">Pix · Cartão em até 3x · Boleto</p>
+      <p>© 2026 SAH Incensaria Artesanal · <span class="proto">protótipo: preços e nomes ilustrativos</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Sacola -->
+<div class="drawer-backdrop" data-cart-close></div>
+<aside class="drawer" aria-label="Sacola" aria-hidden="true">
+  <div class="drawer__head"><h3>Sua sacola</h3><button class="icon-btn" aria-label="Fechar sacola" data-cart-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer__ship"><p data-ship-msg>Faltam R$ 150,00 para o frete grátis</p><div class="bar"><i data-ship-bar></i></div></div>
+  <div class="drawer__items" data-cart-items></div>
+  <div class="drawer__foot">
+    <div class="drawer__total"><span>Subtotal</span><strong data-cart-total>R$ 0,00</strong></div>
+    <button class="btn btn--green btn--block" data-toast="Protótipo: aqui entra o checkout com Pix, cartão e frete automático.">Finalizar compra</button>
+    <p class="drawer__club">Assinando o Clube Ritual o frete é sempre grátis.</p>
+  </div>
+</aside>
+
+<div class="toast" role="status" aria-live="polite" data-toastbox></div>
+
+<script src="incense.js"></script>
+<script src="smoke.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
