@@ -14,8 +14,6 @@
 </head>
 <body>
 
-<canvas id="haze" aria-hidden="true"></canvas>
-
 <!-- Barra de anúncio -->
 <div class="announce">
   <div class="announce__track">
@@ -40,16 +38,15 @@
       <a href="#loja" data-i18n="nav.shop">Incensos</a>
       <a href="#kits" data-i18n="nav.kits">Kits</a>
       <a href="#clube" data-i18n="nav.club">Clube Ritual</a>
+      <span class="nav__sep" aria-hidden="true"></span>
+      <a href="#historia" data-i18n="nav.story">Nossa história</a>
+      <a href="#rituais" data-i18n="nav.rituals">Rituais</a>
     </nav>
     <a class="brand" href="#top" aria-label="SAH Incensaria Artesanal, início">
       <img src="logo-mark-green.png" alt="SAH" class="brand__logo brand__logo--green" width="386" height="176">
       <img src="logo-mark-cream.png" alt="" class="brand__logo brand__logo--cream" width="386" height="176">
     </a>
     <div class="header__right">
-    <nav class="nav nav--right" aria-label="Secundária">
-      <a href="#historia" data-i18n="nav.story">Nossa história</a>
-      <a href="#rituais" data-i18n="nav.rituals">Rituais</a>
-    </nav>
     <div class="header__actions">
       <div class="locale" data-locale>
         <button class="locale__btn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma e moeda" data-locale-toggle>
@@ -234,7 +231,6 @@
 
 <!-- Intenções -->
 <section class="section intents" id="intencoes">
-  <canvas class="sec-smoke" data-smoke="0.9,0.12" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow" data-i18n="int.eye">Encontre seu ritual</p>
@@ -264,7 +260,6 @@
 
 <!-- Loja -->
 <section class="section shop" id="loja">
-  <canvas class="sec-smoke" data-smoke="0.04,0.5" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="section-head section-head--row reveal">
       <div>
@@ -286,7 +281,6 @@
 
 <!-- Kits -->
 <section class="section kits" id="kits">
-  <canvas class="sec-smoke" data-smoke="0.96,0.35" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow" data-i18n="kits.eye">Kits & presentes</p>
@@ -380,7 +374,6 @@
 
 <!-- História / feito à mão -->
 <section class="section story" id="historia">
-  <canvas class="sec-smoke" data-smoke="0.97" aria-hidden="true"></canvas>
   <div class="wrap story__inner">
     <figure class="story__photo reveal">
       <img src="ig03.jpg" alt="Artesã da SAH acendendo um incenso em meio a flores e ervas" loading="lazy">
@@ -413,7 +406,6 @@
 
 <!-- Rituais / journal -->
 <section class="section journal" id="rituais">
-  <canvas class="sec-smoke" data-smoke="0.06,0.85" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="section-head section-head--row reveal">
       <div><p class="eyebrow" data-i18n="jr.eye">Rituais da semana</p><h2 data-i18n="jr.h">Como usar <em>seu incenso</em></h2></div>
@@ -506,9 +498,9 @@
     </div>
 
     <div class="footer__pay">
-      <div><h4 data-i18n="ft.pay">Pagamento seguro</h4><ul class="chipset"><li>Pix</li><li>Visa</li><li>Mastercard</li><li>Elo</li><li>Amex</li><li>PayPal</li><li>Apple Pay</li><li>Google Pay</li></ul></div>
+      <div><h4 data-i18n="ft.pay">Pagamento seguro</h4><ul class="payicons" data-payicons></ul></div>
       <div><h4 data-i18n="ft.cur">Moedas aceitas</h4><ul class="chipset chipset--cur"><li><b>R$</b> BRL</li><li><b>$</b> USD</li><li><b>€</b> EUR</li></ul></div>
-      <div><h4 data-i18n="ft.lang">Idiomas</h4><ul class="chipset chipset--lang" data-foot-langs></ul></div>
+      <div><h4 data-i18n="ft.lang">Idiomas</h4><ul class="flagicons" data-foot-langs></ul></div>
     </div>
   </div>
 
@@ -517,17 +509,20 @@
   <div class="footer__bottom">
     <div class="wrap footer__bar">
       <p>© 2026 SAH Incensaria Artesanal · CNPJ 00.000.000/0001-00 · <span class="proto" data-i18n="ft.proto">protótipo: preços ilustrativos</span></p>
-      <a class="sig" href="#" aria-label="Site desenvolvido por Freela in Home">
-        <span class="sig__by" data-i18n="ft.by">site por</span>
-        <span class="sig__mark">
-          <svg viewBox="0 0 40 40" aria-hidden="true">
-            <circle class="sig__puff p1" cx="29" cy="8" r="1.8"/><circle class="sig__puff p2" cx="29" cy="8" r="1.5"/><circle class="sig__puff p3" cx="29" cy="8" r="1.2"/>
-            <rect x="26.5" y="9.5" width="4.5" height="8" rx="1" class="sig__fill"/>
-            <path class="sig__fill" d="M4.5 21.2 20 8.2l15.5 13-2.2 2.6L31 21.9V35H23v-8.6h-6V35H9V21.9l-2.3 1.9z"/>
-            <rect x="17.6" y="17" width="4.8" height="4.6" rx="1" class="sig__win"/>
+      <a class="sig" href="#" aria-label="Site feito pela Freela in Home">
+        <span class="sig__txt" data-i18n="ft.sig">paz de espírito é fazer o site com a</span>
+        <span class="sig__brand">
+          <svg class="sig__inc" viewBox="0 0 24 40" aria-hidden="true">
+            <circle class="sig__puff p1" cx="12" cy="9" r="1.6"/><circle class="sig__puff p2" cx="12" cy="9" r="1.3"/><circle class="sig__puff p3" cx="12" cy="9" r="1.1"/>
+            <path class="sig__wisp" d="M12 10c-2.2-2.4 2.2-4.2 0-6.8"/>
+            <rect x="10" y="12" width="4" height="15" rx="1.8" class="sig__bundle"/>
+            <rect x="11.4" y="26" width="1.2" height="8" rx=".6" class="sig__stick"/>
+            <circle cx="12" cy="11.6" r="2.4" class="sig__glow"/>
+            <circle cx="12" cy="11.8" r="1.3" class="sig__ember"/>
+            <path d="M5 34.5h14a1.2 1.2 0 0 1 0 2.4H5a1.2 1.2 0 0 1 0-2.4z" class="sig__dish"/>
           </svg>
+          <span class="sig__name">freela<i>in</i>home</span>
         </span>
-        <span class="sig__name">freela<i>in</i>home</span>
       </a>
     </div>
   </div>

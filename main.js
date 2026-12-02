@@ -96,6 +96,21 @@
   I.onChange(() => { renderCart(); const c = $('[data-cart-cur]'); if (c) c.textContent = I.cur; });
   I.apply();
 
+
+  /* ---------------- ícones de pagamento (rodapé) ---------------- */
+  const PAY = [
+    ['Pix', `<path d="M24 6.5 33.5 16 24 25.5 14.5 16z" fill="none" stroke="#32bcad" stroke-width="3" stroke-linejoin="round"/><path d="M19.5 16h9" stroke="#32bcad" stroke-width="3" stroke-linecap="round"/>`],
+    ['Visa', `<text x="24" y="20.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="900" font-style="italic" fill="#1a1f71" letter-spacing=".5">VISA</text>`],
+    ['Mastercard', `<circle cx="20" cy="16" r="8" fill="#eb001b"/><circle cx="28" cy="16" r="8" fill="#f79e1b"/><path d="M24 9.1a8 8 0 0 1 0 13.8 8 8 0 0 1 0-13.8z" fill="#ff5f00"/>`],
+    ['Elo', `<rect x="6" y="7" width="36" height="18" rx="4" fill="#111"/><text x="24" y="21" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#fff">elo</text><circle cx="12" cy="11" r="1.6" fill="#ffcb05"/><circle cx="36" cy="11" r="1.6" fill="#00a4e0"/><circle cx="36" cy="21" r="1.6" fill="#ef4123"/>`],
+    ['American Express', `<rect x="6" y="7" width="36" height="18" rx="3" fill="#2e77bc"/><text x="24" y="20" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="900" fill="#fff" letter-spacing=".6">AMEX</text>`],
+    ['PayPal', `<text x="24" y="20.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="900" font-style="italic"><tspan fill="#003087">Pay</tspan><tspan fill="#009cde">Pal</tspan></text>`],
+    ['Apple Pay', `<path d="M15.6 12.6c.9 0 1.6.6 2.4.6.8 0 1.4-.6 2.5-.6 1 0 1.8.5 2.3 1.2-1.8 1-1.5 3.6.3 4.3-.4 1.2-1.2 2.7-2.3 2.7-.8 0-1.1-.5-2-.5-.9 0-1.3.5-2 .5-1.2 0-2.6-2.4-2.6-4.4 0-2.3 1.4-3.8 3.4-3.8z" fill="#111"/><path d="M19.4 11.9c.1-1 .9-1.8 1.8-1.9 0 1-.8 1.9-1.8 1.9z" fill="#111"/><text x="31" y="20" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="#111">Pay</text>`],
+    ['Google Pay', `<text x="15.5" y="20.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" fill="#4285f4">G</text><text x="29" y="20" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="#5f6368">Pay</text>`]
+  ];
+  const payBox = $('[data-payicons]');
+  if (payBox) payBox.innerHTML = PAY.map(([n, g]) => `<li title="${n}"><svg viewBox="0 0 48 32" role="img" aria-label="${n}">${g}</svg></li>`).join('');
+
   /* ---------------- toast ---------------- */
   let tt;
   function toast(msg) {
@@ -167,14 +182,7 @@
   const photoSrc = () => ({ x: photo.w * 0.585, y: photo.h * 0.925 });
 
   const club = new Smoke($('#clubSmoke'), { rgb: '232,220,196', ambient: true, count: 9, puffAlpha: 0.18, filament: false });
-  const haze = new Smoke($('#haze'), { rgb: '120,140,126', ambient: true, count: 8, puffAlpha: 0.09, filament: false });
 
-  // fumaça nos fundos claros: fios saindo da borda inferior de algumas seções
-  const secs = $$('.sec-smoke').map((c) => {
-    const xs = (c.dataset.smoke || '0.9').split(',').map(Number);
-    const sm = new Smoke(c, { rgb: '96,118,104', rate: 0.14 * xs.length, life: 540, rise: 0.42, filamentAlpha: 0.3, puffAlpha: 0.6, spread: 1.6, filamentHeight: 300 });
-    return { sm, src: () => xs.map((x) => ({ x: sm.w * x, y: sm.h + 10 })) };
-  });
   const foot = new Smoke($('#footSmoke'), { rgb: '232,220,196', rate: 0.3, life: 520, rise: 0.5, filamentAlpha: 0.22, puffAlpha: 0.3, spread: 1.8, filamentHeight: 320 });
   const footSrc = () => [{ x: foot.w * 0.12, y: foot.h + 10 }, { x: foot.w * 0.9, y: foot.h * 0.82 }];
 
@@ -187,9 +195,7 @@
     if (hero.visible) hero.step(heroSrc());
     if (photo.visible) photo.step(photoSrc());
     club.step();
-    secs.forEach((o) => { if (o.sm.visible) o.sm.step(o.src()); });
     if (foot.visible) foot.step(footSrc());
-    haze.step();
   }
   requestAnimationFrame(loop);
 })();

@@ -61,7 +61,8 @@ window.SAHi18n = (function () {
     'ft.cur': ['Moedas aceitas', 'Currencies', 'Monedas', 'Devises'],
     'ft.lang': ['Idiomas', 'Languages', 'Idiomas', 'Langues'],
     'ft.proto': ['protótipo: preços ilustrativos', 'prototype: sample prices', 'prototipo: precios ilustrativos', 'prototype : prix indicatifs'],
-    'ft.by': ['site por', 'site by', 'sitio por', 'site par']
+    'ft.by': ['site por', 'site by', 'sitio por', 'site par'],
+    'ft.sig': ['paz de espírito é fazer o site com a', 'peace of mind is building your site with', 'paz mental es hacer tu sitio con', 'la sérénité, c’est faire son site avec']
   };
 
   let lang = 'pt', cur = 'BRL';
@@ -95,7 +96,7 @@ window.SAHi18n = (function () {
     ll.innerHTML = LANGS.map((l) => `<button class="locale__opt" data-lang="${l.id}" role="menuitem"><span class="flag">${FLAGS[l.id]}</span>${l.name}<small>${l.code}</small></button>`).join('');
     document.querySelector('[data-cur-list]').innerHTML = Object.keys(CURS).map((c) => `<button data-cur="${c}">${CURS[c].sym} ${c}</button>`).join('');
     const fl = document.querySelector('[data-foot-langs]');
-    if (fl) fl.innerHTML = LANGS.map((l) => `<li><span class="flag">${FLAGS[l.id]}</span>${l.name}</li>`).join('');
+    if (fl) fl.innerHTML = LANGS.map((l) => `<li title="${l.name}"><span class="flag" aria-label="${l.name}">${FLAGS[l.id]}</span></li>`).join('');
 
     const box = document.querySelector('[data-locale]');
     const tog = box.querySelector('[data-locale-toggle]');
